@@ -34,7 +34,11 @@ h2{margin:22px 0 8px;font-size:1.25rem;color:var(--acc)}
 .wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:1.02rem}
 td,th{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-td:first-child{font-weight:600;color:var(--acc2);white-space:nowrap}
+td:first-child{font-weight:600;color:var(--acc2);min-width:200px}
+.spk{border:0;background:none;color:var(--acc2);cursor:pointer;padding:4px 8px 4px 0;vertical-align:middle;line-height:0}
+.spk svg{width:24px;height:24px}
+.spk:hover,.spk.on{color:var(--acc)}
+.top td{background:color-mix(in srgb,var(--acc) 12%,var(--card))}
 </style>
 </head>
 <body>
@@ -131,7 +135,7 @@ const L=k=>t(D[k][0],D[k][1]);
 function sec(groups){return groups.map(g=>`<h2>${t(g.h[0],g.h[1])}</h2><div class="card"><ul>${g.i.map(x=>`<li>${t(x[0],x[1])}</li>`).join("")}</ul></div>`).join("")}
 let html="";
 D.S.forEach((g,n)=>{html+=`<section id="s${n}">${sec(g)}</section>`});
-html+=`<section id="s3"><h2>${t("Words and phrases to know","必知單字與片語")}</h2><div class="wrap"><table><tr><th>Italiano</th><th>English</th><th>繁體中文</th></tr>${D.P.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table></div></section>`;
+html+=`<section id="s3"><h2>${t("Words and phrases to know","必知單字與片語")}</h2><div class="wrap"><table><tr><th>Italiano</th><th>English</th><th>繁體中文</th></tr>${D.P.map((r,i)=>`<tr${i<15?' class="top"':''}><td><button class="spk" data-i="${i}" aria-label="Play pronunciation" title="Play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table></div></section>`;
 out.innerHTML=html;
 brand.innerHTML=L("brand");h1.innerHTML=L("h1");sub.innerHTML=L("sub");foot.innerHTML=L("foot");
 nav.innerHTML=D.tabs.map((x,n)=>`<button role="tab" data-t="${n}">${t(x[0],x[1])}</button>`).join("");
@@ -139,6 +143,8 @@ function tab(n){document.querySelectorAll("section").forEach((s,i)=>s.classList.
 nav.onclick=e=>{const b=e.target.closest("button");if(b)tab(+b.dataset.t)};
 function setLang(l){document.documentElement.dataset.lang=l;document.documentElement.lang=l=="zh"?"zh-Hant":"en";document.querySelectorAll("[data-set]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.set==l));try{localStorage.setItem("lang",l)}catch(e){}}
 document.querySelector(".lang").onclick=e=>{const b=e.target.closest("[data-set]");if(b)setLang(b.dataset.set)};
+const spk=s=>s.replace(/ · Emergency: 112/,"").replace(/\/a\b/g,"").replace(/ \/ /g,", ").replace(/ · /g,", ").replace(/…/g,"");
+out.addEventListener("click",e=>{const b=e.target.closest(".spk");if(!b)return;const ss=window.speechSynthesis;if(!ss){alert("Audio isn’t supported in this browser.");return}ss.cancel();document.querySelectorAll(".spk.on").forEach(x=>x.classList.remove("on"));const u=new SpeechSynthesisUtterance(spk(D.P[b.dataset.i][0]));u.lang="it-IT";u.rate=.85;const v=ss.getVoices().find(v=>v.lang.replace("_","-").toLowerCase().startsWith("it"));if(v)u.voice=v;b.classList.add("on");u.onend=u.onerror=()=>b.classList.remove("on");ss.speak(u)});
 let l="en";try{l=localStorage.getItem("lang")||"en"}catch(e){}
 setLang(l);tab(0);
 </script>
