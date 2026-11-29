@@ -10,7 +10,7 @@
 :root[data-theme="dark"]{--bg:#1a1613;--card:#26201b;--ink:#f1e9df;--mute:#b3a698;--acc:#f08a55;--acc2:#6cc3cc;--line:#3a3129;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,-apple-system,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
 html[data-lang=en] [data-l=zh],html[data-lang=zh] [data-l=en]{display:none}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px}
@@ -32,7 +32,7 @@ h2{margin:22px 0 8px;font-size:1.25rem;color:var(--acc)}
 .card ul{margin:8px 0;padding-left:18px}.card li{margin:7px 0}
 .note{font-size:.85rem;color:var(--mute);margin-top:18px}
 .wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:.95rem}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:1.02rem}
 td,th{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 td:first-child{font-weight:600;color:var(--acc2);white-space:nowrap}
 </style>
@@ -51,20 +51,26 @@ const t=(e,z)=>`<span data-l="en">${e}</span><span data-l="zh">${z}</span>`;
 const D={
 brand:["Sicily Prep","西西里旅遊準備"],
 h1:["One week in Sicily: Palermo & Catania","西西里一週遊：巴勒摩與卡塔尼亞"],
-sub:["4 days in Palermo · 3 days in Catania · a guide for first-timers coming from NYC","巴勒摩 4 天 · 卡塔尼亞 3 天 · 給來自紐約的初訪者"],
+sub:["Dec 6–13, 2026 · 4 days in Palermo · 3 days in Catania · a guide for first-timers coming from NYC","2026 年 12 月 6–13 日 · 巴勒摩 4 天 · 卡塔尼亞 3 天 · 給來自紐約的初訪者"],
 foot:["Prices and schedules are approximate and change often; double-check before you go.","價格與時刻表僅供參考，常有變動，出發前請再確認。"],
 tabs:[["Essentials","基本須知"],["Palermo","巴勒摩"],["Catania","卡塔尼亞"],["Phrases","常用語"]],
 S:[
 [ // Essentials
+{h:["December in Sicily (Dec 6–13)","12 月的西西里（12/6–13）"],i:[
+["<b>Weather:</b> mild but damp, usually about 10–16°C (50–61°F) by day, cooler at night, with a fair chance of rain. Pack layers, a waterproof jacket and grippy shoes. The sea is too cold for swimming.","<b>天氣：</b>溫和但潮濕，白天約 10–16°C（50–61°F），夜晚較冷，下雨機率不低。請帶可疊穿的衣物、防水外套與防滑鞋。海水太冷，不適合游泳。"],
+["<b>Short days:</b> sunset is around 5 pm, so plan outdoor sights and day trips for the morning and early afternoon.","<b>日照短：</b>日落約在下午 5 點，戶外景點與近郊行程請排在早上到午後。"],
+["<b>Holidays:</b> Dec 8 (Immaculate Conception) is a public holiday, so expect shops, some museums and local buses to run reduced hours. Dec 13 is Santa Lucia, a big day in Sicily. Dec 6 and 13 are Sundays, so travel days will have thinner services.","<b>節日：</b>12 月 8 日（聖母無原罪日）是國定假日，商店、部分博物館與市區公車可能縮短營業或班次。12 月 13 日是聖露西亞節，在西西里是大日子。12/6 與 12/13 都是週日，抵達與離開日的班次會較少。"],
+["<b>Festive season:</b> Christmas lights, nativity scenes (<i>presepi</i>) in churches and streets, and seasonal sweets make it a lovely time, with far fewer tourists than summer.","<b>節慶氣氛：</b>聖誕燈飾、教堂與街頭的耶穌誕生場景（<i>presepi</i>）以及應景甜點，讓這時節很迷人，遊客也比夏天少很多。"],
+["<b>Winter timetables:</b> buses and trains can be less frequent. Check times a day ahead and book your Palermo–Catania ticket early.","<b>冬季時刻表：</b>公車與火車班次可能較少。請提前一天確認時間，並提早訂好巴勒摩到卡塔尼亞的車票。"]]},
 {h:["Life here vs. NYC","與紐約的差異"],i:[
-["<b>Tabacchi (T shops):</b> a big “T” sign marks them. They are everywhere and sell bus/metro tickets, stamps, lottery tickets, phone top-ups, and cigarettes. Often the easiest place to buy transit tickets.","<b>菸草店 (Tabacchi)：</b>招牌是大大的「T」，到處都是。賣公車／地鐵票、郵票、彩券、手機儲值與香菸，通常是買交通票最方便的地方。"],
-["<b>Slower rhythm:</b> many small shops close for riposo (about 1–4 pm), and dinner starts late (8–10 pm). Sundays are quiet; mid-August is holiday season.","<b>節奏較慢：</b>許多小店午休（約下午 1–4 點），晚餐很晚才開始（晚上 8–10 點）。週日較安靜，8 月中是假期。"],
+["<b>Slower rhythm:</b> many small shops close for riposo (about 1–4 pm), and dinner starts late (8–10 pm). Sundays are quiet, and December holidays bring extra closures (see above).","<b>節奏較慢：</b>許多小店午休（約下午 1–4 點），晚餐很晚才開始（晚上 8–10 點）。週日較安靜，12 月的節日也會讓店家休息（見上方）。"],
 ["<b>Coffee:</b> drink it standing at the bar. Espresso is about €1–1.50. Cappuccino is a morning drink; ordering one after dinner marks you as a tourist.","<b>咖啡：</b>在吧台站著喝，濃縮約 €1–1.50。卡布奇諾是早晨飲品，晚餐後點會顯得像觀光客。"],
 ["<b>Tipping isn’t expected.</b> A <i>coperto</i> (cover charge, €1–3 per person) is normal. Rounding up or leaving a few euros for great service is plenty.","<b>不需要給小費。</b>餐廳常有「coperto」座位費（每人 €1–3）。服務很好時湊整數或留幾歐元就夠了。"],
 ["<b>Cash still matters:</b> small cafés, markets and some buses prefer cash. Carry coins and small bills.","<b>現金仍很重要：</b>小咖啡店、市場和部分公車偏好現金，請帶零錢與小鈔。"],
 ["<b>Greet first:</b> say “Buongiorno” when entering a shop or café and “Arrivederci” when leaving. Skipping it feels rude.","<b>先打招呼：</b>進店要說「Buongiorno」，離開說「Arrivederci」，不說會顯得失禮。"],
 ["<b>Traffic is lively:</b> scooters and drivers rarely stop for hesitant walkers. Cross steadily and predictably; drivers will go around you.","<b>交通很活潑：</b>機車與汽車不太會為猶豫的行人停下。請穩定、可預期地過馬路，車子會繞過你。"],
-["<b>Dress and manners:</b> cover shoulders and knees in churches. Locals are warm, expressive and chatty; loud gestures usually aren’t anger. Tap water is safe, pharmacies have a green cross.","<b>穿著與禮儀：</b>進教堂需遮住肩膀與膝蓋。當地人熱情、愛聊天、手勢多，大聲說話通常不是生氣。自來水可飲用，藥局標誌為綠十字。"]]},
+["<b>Dress and manners:</b> cover shoulders and knees in churches. Locals are warm, expressive and chatty; loud gestures usually aren’t anger. Tap water is safe, pharmacies have a green cross.","<b>穿著與禮儀：</b>進教堂需遮住肩膀與膝蓋。當地人熱情、愛聊天、手勢多，大聲說話通常不是生氣。自來水可飲用，藥局標誌為綠十字。"],
+["<b>Tabacchi (T shops):</b> a big “T” sign marks them. They are everywhere and sell bus/metro tickets, stamps, lottery tickets, phone top-ups, and cigarettes. Often the easiest place to buy transit tickets.","<b>菸草店 (Tabacchi)：</b>招牌是大大的「T」，到處都是。賣公車／地鐵票、郵票、彩券、手機儲值與香菸，通常是買交通票最方便的地方。"]]},
 {h:["How not to get scammed","如何避免被騙"],i:[
 ["<b>Taxis:</b> use only official white taxis with a working meter or a posted flat fare, or book via an app. Agree the price before getting in if there is no meter.","<b>計程車：</b>只搭有跳表或公告固定價的官方白色計程車，或用App叫車。沒跳表就先講好價格。"],
 ["<b>Pickpockets:</b> crowded markets, buses and stations. Wear bags in front, keep phones out of back pockets.","<b>扒手：</b>擁擠的市場、公車與車站最常見。包包背在前面，手機別放後口袋。"],
@@ -85,12 +91,13 @@ S:[
 ["<b>Teatro Massimo</b> and Piazza Pretoria fountain","<b>馬西莫劇院</b>與<b>普雷托利亞廣場噴泉</b>"],
 ["<b>Markets:</b> Ballarò, Il Capo, Vucciria","<b>市場：</b>Ballarò、Il Capo、Vucciria"],
 ["<b>Capuchin Catacombs</b> (eerie, unique)","<b>嘉布遣會地下墓穴</b>（詭異而獨特）"],
-["<b>Day trips:</b> Monreale Cathedral, Cefalù (train ~1 hr), Mondello beach","<b>近郊：</b>蒙雷阿萊大教堂、切法盧（火車約 1 小時）、蒙德羅海灘"]]},
+["<b>Day trips:</b> Monreale Cathedral, Cefalù (train ~1 hr), Mondello seafront (too cold to swim)","<b>近郊：</b>蒙雷阿萊大教堂、切法盧（火車約 1 小時）、蒙德羅海濱（太冷不適合游泳）"]]},
 {h:["Food to try","必吃美食"],i:[
 ["<b>Arancina</b> (round, in Palermo it’s feminine!) · <b>Panelle e crocchè</b> (chickpea fritters + potato croquettes)","<b>Arancina 炸飯球</b>（巴勒摩是圓形、陰性稱呼）· <b>Panelle e crocchè</b>（鷹嘴豆炸餅與馬鈴薯可樂餅）"],
 ["<b>Pane con la milza</b> (spleen sandwich; brave but classic) · <b>Sfincione</b> (thick, spongy Palermitan pizza)","<b>Pane con la milza</b>（牛脾臟三明治，需要勇氣但經典）· <b>Sfincione</b>（厚軟的巴勒摩披薩）"],
 ["<b>Pasta con le sarde</b> (sardines, wild fennel, pine nuts) · <b>Caponata</b> (sweet-sour eggplant)","<b>Pasta con le sarde</b>（沙丁魚、野茴香、松子義大利麵）· <b>Caponata</b>（酸甜茄子）"],
-["<b>Cannolo, cassata</b>, and <b>gelato in brioche</b> for breakfast","<b>Cannolo 奶酪捲、cassata 蛋糕</b>，以及早餐的<b>布里歐麵包夾冰淇淋</b>"]]},
+["<b>Cannolo, cassata</b>, and <b>gelato in brioche</b> for breakfast","<b>Cannolo 奶酪捲、cassata 蛋糕</b>，以及早餐的<b>布里歐麵包夾冰淇淋</b>"],
+["<b>December treats:</b> <i>buccellato</i> (fig-filled ring cake) and <i>frutta martorana</i> (marzipan fruit). On Dec 13 (Santa Lucia), locals skip bread and pasta for <i>cuccìa</i> (sweet wheat berries) and arancine.","<b>12 月甜點：</b><i>buccellato</i>（無花果餡環形蛋糕）與 <i>frutta martorana</i>（杏仁膏水果）。12 月 13 日聖露西亞節當天，當地人不吃麵包和麵食，改吃 <i>cuccìa</i>（甜小麥粒）與炸飯球。"]]},
 {h:["Getting around & tickets","市區交通與購票"],i:[
 ["The historic center is very walkable; you may not need transit for sights.","歷史中心很適合步行，多數景點可能用不到交通工具。"],
 ["<b>AMAT buses & trams:</b> a ticket is about €1.40 and lasts 90 minutes. Buy at tabacchi or kiosks <i>before</i> boarding; validate it on the bus. Buying on board costs more.","<b>AMAT 公車與電車：</b>單程約 €1.40、90 分鐘內有效。上車<i>前</i>在菸草店或書報攤購買，上車後打印。車上買較貴。"],
@@ -104,8 +111,8 @@ S:[
 ["<b>Piazza del Duomo</b>, Elephant Fountain (<i>Fontana dell’Elefante</i>), Cathedral of Sant’Agata","<b>主教座堂廣場</b>、<b>大象噴泉</b>、<b>聖阿加莎主教座堂</b>"],
 ["<b>La Pescheria</b> fish market (go in the morning) and <b>Via Etnea</b> for strolling","<b>La Pescheria 魚市場</b>（建議早上去）與適合散步的<b>埃特納大道</b>"],
 ["<b>Castello Ursino</b>, Roman Theatre, Teatro Massimo Bellini","<b>烏爾西諾城堡</b>、羅馬劇場、貝里尼大劇院"],
-["<b>Mount Etna</b> day trip (go with a guided tour or the AST bus to Rifugio Sapienza; dress warmly)","<b>埃特納火山</b>一日遊（可跟團或搭 AST 巴士到 Rifugio Sapienza；需穿保暖衣物）"],
-["<b>Day trips:</b> Taormina, Syracuse & Ortigia, Aci Trezza seaside","<b>近郊：</b>陶爾米納、錫拉庫薩與奧蒂伽島、阿奇特雷扎海邊"]]},
+["<b>Mount Etna</b> day trip (snow is likely in December and summit access may be limited, so book a guided tour and check conditions; dress warmly)","<b>埃特納火山</b>一日遊（12 月可能有雪，山頂可能無法前往，建議跟團並先查路況；需穿保暖衣物）"],
+["<b>Day trips:</b> Taormina, Syracuse & Ortigia (Dec 13 is the lively but crowded Santa Lucia festival), Aci Trezza seaside","<b>近郊：</b>陶爾米納、錫拉庫薩與奧蒂伽島（12/13 聖露西亞節熱鬧但擁擠）、阿奇特雷扎海邊"]]},
 {h:["Food to try","必吃美食"],i:[
 ["<b>Arancino</b> (cone-shaped, masculine in Catania, a friendly local rivalry with Palermo)","<b>Arancino 炸飯球</b>（卡塔尼亞是錐形、陽性稱呼，與巴勒摩有友善的爭論）"],
 ["<b>Pasta alla Norma</b> (tomato, fried eggplant, ricotta salata), born in Catania","<b>Pasta alla Norma</b>（番茄、炸茄子、鹹瑞可達起司），誕生於卡塔尼亞"],
@@ -117,7 +124,8 @@ S:[
 ["<b>Airport:</b> the Alibus (about €4) runs to the center and station; taxis have a fixed fare to the center, so confirm it first.","<b>機場：</b>Alibus（約 €4）直達市中心與車站；計程車到市中心有固定價，上車前先確認。"],
 ["<b>Circumetnea</b> narrow-gauge train circles Etna; <b>Taormina/Syracuse</b> via regional train or bus.","<b>Circumetnea</b> 窄軌火車環繞埃特納山；<b>陶爾米納／錫拉庫薩</b>可搭區間火車或巴士。"]]}
 ]],
-P:[["Buongiorno / Buonasera","Good morning / Good evening","早安／晚安（日安／傍晚好）"],["Per favore · Grazie · Prego","Please · Thank you · You’re welcome","請 · 謝謝 · 不客氣"],["Scusi · Mi dispiace","Excuse me · I’m sorry","不好意思 · 對不起"],["Parla inglese?","Do you speak English?","您會說英文嗎？"],["Non capisco","I don’t understand","我聽不懂"],["Quanto costa?","How much is it?","多少錢？"],["Vorrei…","I would like…","我想要……"],["Un biglietto per…","A ticket to…","一張到……的票"],["Dov’è la fermata?","Where is the stop?","站牌在哪裡？"],["Dov’è il bagno?","Where is the bathroom?","洗手間在哪裡？"],["Il conto, per favore","The check, please","請結帳"],["Acqua naturale / frizzante","Still / sparkling water","無氣泡水／氣泡水"],["Un caffè (al banco)","An espresso (at the bar)","一杯濃縮咖啡（站在吧台）"],["Senza / con","Without / with","不要／加"],["Aiuto! · Emergency: 112","Help! · Emergency: 112","救命！· 緊急電話：112"]]
+P:[["Buongiorno / Buonasera","Good morning / Good evening","早安／晚安（日安／傍晚好）"],["Per favore · Grazie · Prego","Please · Thank you · You’re welcome","請 · 謝謝 · 不客氣"],["Scusi · Mi dispiace","Excuse me · I’m sorry","不好意思 · 對不起"],["Parla inglese?","Do you speak English?","您會說英文嗎？"],["Non capisco","I don’t understand","我聽不懂"],["Quanto costa?","How much is it?","多少錢？"],["Vorrei…","I would like…","我想要……"],["Un biglietto per…","A ticket to…","一張到……的票"],["Dov’è la fermata?","Where is the stop?","站牌在哪裡？"],["Dov’è il bagno?","Where is the bathroom?","洗手間在哪裡？"],["Il conto, per favore","The check, please","請結帳"],["Acqua naturale / frizzante","Still / sparkling water","無氣泡水／氣泡水"],["Un caffè (al banco)","An espresso (at the bar)","一杯濃縮咖啡（站在吧台）"],["Senza / con","Without / with","不要／加"],["Aiuto! · Emergency: 112","Help! · Emergency: 112","救命！· 緊急電話：112"],
+["Un tavolo per due, per favore","A table for two, please","請給我們兩人的桌位"],["Posso vedere il menù?","Can I see the menu?","可以看菜單嗎？"],["Cosa consiglia?","What do you recommend?","您推薦什麼？"],["Vorrei ordinare…","I’d like to order…","我想點餐……"],["Sono vegetariano/a","I’m vegetarian","我是素食者"],["Ho un’allergia a…","I have an allergy to…","我對……過敏"],["Dove posso comprare un biglietto?","Where can I buy a ticket?","我可以在哪裡買票？"],["Possiamo pagare separatamente?","Can we pay separately?","我們可以分開付款嗎？"],["Posso pagare con la carta?","Can I pay by card?","可以刷卡嗎？"],["Buonissimo!","Delicious!","太好吃了！"],["Da portare via / Da mangiare qui","To go / For here","外帶／內用"],["Un cornetto e un cappuccino","A croissant and a cappuccino","一個可頌和一杯卡布奇諾"],["Cosa c’è dentro?","What’s inside?","裡面有什麼？"],["Ne prendo due, per favore","I’ll take two, please","我要兩個"],["Dov’è la stazione?","Where is the station?","車站在哪裡？"],["A che ora parte il prossimo autobus?","What time is the next bus?","下一班公車幾點？"],["Mi può chiamare un taxi?","Can you call me a taxi?","可以幫我叫計程車嗎？"],["Mi sono perso/a","I’m lost","我迷路了"],["Può parlare più lentamente?","Can you speak more slowly?","可以說慢一點嗎？"],["A che ora apre / chiude?","What time does it open / close?","幾點開門／關門？"]]
 };
 const L=k=>t(D[k][0],D[k][1]);
 function sec(groups){return groups.map(g=>`<h2>${t(g.h[0],g.h[1])}</h2><div class="card"><ul>${g.i.map(x=>`<li>${t(x[0],x[1])}</li>`).join("")}</ul></div>`).join("")}
