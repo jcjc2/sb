@@ -17,7 +17,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var
 .bar{max-width:900px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .brand{font-weight:700;font-size:1.05rem;color:var(--acc)}
 .lang{display:flex;border:2px solid var(--acc);border-radius:999px;overflow:hidden}
-.lang button{border:0;background:none;color:var(--acc);font:600 .9rem inherit;padding:6px 14px;cursor:pointer}
+.lang button{border:0;background:none;color:var(--acc);font-family:inherit;font-weight:700;font-size:1.1rem;min-height:44px;padding:8px 20px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--acc);color:var(--bg)}
 nav{max-width:900px;margin:8px auto 0;display:flex;gap:6px;overflow-x:auto}
 nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:8px;font:inherit;font-size:.9rem;cursor:pointer}
@@ -55,7 +55,7 @@ td:first-child{font-weight:600;color:var(--acc2);min-width:200px}
 <script>
 const t=(e,z)=>`<span data-l="en">${e}</span><span data-l="zh">${z}</span>`;
 const D={
-brand:["Sicily Prep","西西里旅遊準備"],
+brand:["Sicily","西西里"],
 h1:["One week in Sicily: Palermo & Catania","西西里一週遊：巴勒摩與卡塔尼亞"],
 sub:["Dec 6–13, 2026 · 4 days in Palermo · 3 days in Catania · a guide for first-timers coming from NYC","2026 年 12 月 6–13 日 · 巴勒摩 4 天 · 卡塔尼亞 3 天 · 給來自紐約的初訪者"],
 foot:["Prices and schedules are approximate and change often; double-check before you go.","價格與時刻表僅供參考，常有變動，出發前請再確認。"],
